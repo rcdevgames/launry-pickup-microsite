@@ -1,0 +1,136 @@
+/* Tailwind CSS Imports */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CSS variables untuk tema dark/light, terinspirasi AdminLTE (elevation halus, warna konsisten). */
+:root {
+  --bg-primary: #FFFFFF;
+  --fg-primary: #000000;
+  --border: #919191;
+  --accent: #007ACC;
+  --success: #369432;
+  --warning: #FFA500;
+  --danger: #C72E0F;
+  --card-bg: #F3F3F3;
+  --input-bg: #FFFFFF;
+}
+
+[data-theme="dark"] {
+  --bg-primary: #1E1E1E;
+  --fg-primary: #D4D4D4;
+  --border: #6B6B6B;
+  --accent: #007ACC;
+  --success: #369432;
+  --warning: #FFA500;
+  --danger: #C72E0F;
+  --card-bg: #252526;
+  --input-bg: #3A3D41;
+}
+
+/* Base styles with Tailwind integration */
+@layer base {
+  body {
+    @apply bg-[var(--bg-primary)] text-[var(--fg-primary)] font-sans transition-colors duration-300;
+  }
+
+  /* Custom scrollbar styles */
+  ::-webkit-scrollbar {
+    @apply w-2;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-gray-100 dark:bg-gray-800;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gray-300 dark:bg-gray-600 rounded-full;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-gray-400 dark:bg-gray-500;
+  }
+}
+
+/* Component styles with Tailwind utilities */
+@layer components {
+  .btn-primary {
+    @apply bg-[var(--accent)] text-white px-4 py-2 rounded-md font-medium
+           hover:bg-blue-600 focus:ring-2 focus:ring-[var(--accent)] focus:ring-offset-2
+           transition-colors duration-200;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-100 dark:bg-gray-700 text-[var(--fg-primary)] px-4 py-2 rounded-md font-medium
+           hover:bg-gray-200 dark:hover:bg-gray-600 focus:ring-2 focus:ring-gray-300 focus:ring-offset-2
+           transition-colors duration-200;
+  }
+
+  .card {
+    @apply bg-[var(--card-bg)] border border-[var(--border)] rounded-lg shadow-md p-6;
+  }
+
+  .input-field {
+    @apply w-full p-3 border border-[var(--border)] rounded-md bg-[var(--input-bg)]
+           text-[var(--fg-primary)] focus:ring-2 focus:ring-[var(--accent)] focus:outline-none
+           transition-colors duration-200;
+  }
+
+  .form-label {
+    @apply block text-sm font-medium text-[var(--fg-primary)] mb-1;
+  }
+
+  .error-message {
+    @apply mt-1 text-sm text-red-600 dark:text-red-400;
+  }
+}
+
+/* Utility classes */
+@layer utilities {
+  .text-shadow {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  }
+
+  .glass-effect {
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .dark .glass-effect {
+    background: rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Ensure modal covers everything */
+.modal-overlay {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  z-index: 9999 !important;
+}
+
+/* Custom animations */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-shimmer {
+  animation: shimmer 1.5s infinite;
+  background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+  background-size: 200% 100%;
+}
+
+/* Dark mode shimmer */
+.dark .animate-shimmer {
+  background: linear-gradient(90deg, #374151 25%, #4b5563 50%, #374151 75%);
+  background-size: 200% 100%;
+}

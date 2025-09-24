@@ -1,0 +1,13 @@
+services:
+  paypos-fe:
+    container_name: paypos-fe
+    build:
+      context: .
+    ports:
+      - "8081:5555"
+    networks:
+      - waw_bridge
+
+networks:
+  waw_bridge:
+    external: true
